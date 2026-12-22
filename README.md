@@ -1,91 +1,73 @@
-# FUTO Keyboard - Custom Fork
+# FUTO Keyboard + Emoji Bar (unofficial fork)
 
-This is a custom fork of [FUTO Keyboard](https://github.com/futo-org/android-keyboard) (mirror of `gitlab.futo.org/keyboard/latinime`) focused on practical UI/UX enhancements.
+A modified version of [FUTO Keyboard](https://github.com/futo-org/android-keyboard), the offline, privacy-focused Android keyboard. This fork adds a row with your most recently used emojis, always one tap away above the keyboard.
 
-## Custom Features
+<p align="center">
+  <img src="docs/emoji-bar.png" width="420" alt="Keyboard with a row of recently used emojis above the suggestion bar">
+</p>
 
-### GBoard-Style Recent Emoji Bar
-- **Dedicated Quick-Access Row:** Adds a 36 dp horizontally scrollable bar of recently used emojis directly above the suggestion/action bar.
-- **Frozen Order While Typing:** Tapping an emoji on the bar inserts it without shifting positions under your finger; the order refreshes when reopening the keyboard or returning from the full emoji picker.
-- **Quick Picker Button:** Includes a fixed trailing button on the right to open the full emoji panel at any time (also displayed when history is empty or the device is locked).
-- **Context-Aware Visibility:** Automatically hides on sensitive or numeric input fields (passwords, PINs, phone numbers, dates/times) and when an action window is open.
-- **Configurable:** Can be toggled on or off under **Settings -> Typing** (enabled by default).
+> **This is a modified, unofficial version.** It is not made, endorsed or supported by FUTO. For the original app, go to [keyboard.futo.tech](https://keyboard.futo.tech/).
 
-### Guided Migration from Official FUTO Keyboard
-- **Side-by-Side Package ID:** Uses `org.futo.inputmethod.latin.fork` so it installs alongside the official app without overwriting existing data.
-- **Setup Wizard Detection:** Automatically detects an installed official FUTO Keyboard during initial setup and guides you through exporting and importing your configuration.
-- **Full Non-Destructive Import:** Restores settings, custom themes, personal dictionary, learned word history, and recent emojis from a standard `.backup` archive (also accessible anytime under **Settings -> Misc -> Import from FUTO Keyboard**).
+## What's different
 
-## Building from Source
+### Recent emoji bar
 
-1. Create a `local.properties` file in the repository root pointing to your Android SDK:
-   ```properties
-   sdk.dir=/path/to/android-sdk
-   ```
-2. Build the debug APK:
-   ```bash
-   ./gradlew assembleUnstableDebug
-   ```
+- Shows your recently used emojis in a scrollable row above the suggestion bar.
+- Emojis don't move while you tap them. The order updates the next time the keyboard opens.
+- A button at the end of the row opens the full emoji picker.
+- Hidden in password, number, phone and date fields.
+- On by default. You can turn it off with **Show emoji bar** in **Typing preferences**.
 
----
+### Import from the official app
 
-# FUTO Keyboard
+The fork installs next to the official FUTO Keyboard instead of replacing it, so your settings don't carry over automatically. To bring them across:
 
-The goal is to make a good modern keyboard that stays offline and doesn't spy on you. This keyboard is a fork of [LatinIME, The Android Open-Source Keyboard](https://android.googlesource.com/platform/packages/inputmethods/LatinIME), with significant changes made to it.
+1. In the official app, open **Settings → Miscellaneous → Export configuration** and save the `.backup` file.
+2. In this fork, open **Settings → Miscellaneous → Import from FUTO Keyboard** and select that file. If the official app is installed, the first-time setup offers this too.
 
-Check out the [FUTO Keyboard website](https://keyboard.futo.tech/) for downloads and more information.
+This imports settings, themes, personal dictionary, learned words and recent emojis. The official app is not touched, but **the settings you already have in this fork are replaced**.
 
-The code is licensed under the [FUTO Source First License 1.1](LICENSE.md).
+Everything else works as in FUTO Keyboard.
 
-## Nightly builds
+## Install
 
-Usually, a build close to the current master is available at [https://dl.keyboard.futo.org/nightly.apk](https://dl.keyboard.futo.org/nightly.apk). Read more about it here: https://docs.keyboard.futo.tech/improvements/nightly
+1. Download the APK from the [Releases page](https://github.com/MoscaLosca/android-keyboard/releases). Pick the most recent version.
+2. Open it on your phone and allow installation from your browser or file manager if Android asks.
+3. Open the app, which appears as **FUTO Keyboard [Dev Build]**, and follow the setup.
 
-The "Check for updates manually" button in the nightly build will check against the latest nightly, allowing you to get updated this way. It's recommended to check it once immediately after first installation in case an older version got downloaded due to CDN cache.
+Requires Android 7.0 or later. The current releases are test builds (pre-releases), so expect some rough edges.
 
-## Issue tracking and contributing
+To update, download the new APK from the same page. The update check inherited from FUTO Keyboard points to the official app, not to this fork.
 
-Please check the GitHub repository to report issues: [https://github.com/futo-org/android-keyboard/](https://github.com/futo-org/android-keyboard/)
+## Build from source
 
-The source code is hosted on our [internal GitLab](https://gitlab.futo.org/keyboard/latinime) and mirrored to [GitHub](https://github.com/futo-org/android-keyboard/). As registration is closed on our internal GitLab, we use GitHub instead for issues and pull requests.
+Clone with submodules:
 
-If you want to help translate the app, please do so via our Pontoon instance: https://i18n-keyboard.futo.org/
-
-Due to custom license, pull requests to this repository require signing a [CLA](https://cla.futo.org/) which you can do after opening a PR. Contributions to the [layouts repo](https://github.com/futo-org/futo-keyboard-layouts) don't require CLA as they're Apache-2.0
-
-Please do not submit AI-generated pull requests, as these tend to make the codebase more difficult to understand. Pull requests made with clear heavy use of AI may be closed without comment. Please also avoid using AI to write issues, and try to explain it in your own words instead.
-
-## Layouts
-
-If you want to contribute layouts, check out the [layouts repo](https://github.com/futo-org/futo-keyboard-layouts).
-
-## Building
-
-When cloning the repository, you must perform a recursive clone to fetch all dependencies:
-```
-git clone --recursive https://gitlab.futo.org/keyboard/latinime.git
+```bash
+git clone --recursive https://github.com/MoscaLosca/android-keyboard.git
+cd android-keyboard
 ```
 
-If you forgot to specify recursive clone, use this to fetch submodules:
-```
+If you already cloned without `--recursive`:
+
+```bash
 git submodule update --init --recursive
 ```
 
-You can then open the project in Android Studio and build it that way, or use gradle commands:
-```
+Open the project in Android Studio, or set `sdk.dir=/path/to/android-sdk` in a `local.properties` file and run:
+
+```bash
 ./gradlew assembleUnstableDebug
-./gradlew assembleStableRelease
 ```
 
-## APK signing
+## Bugs and contributions
 
-For official FUTO Keyboard versions, you can verify the APK's signing key fingerprint for integrity.
+Please don't report problems with this fork to FUTO. If a bug also happens in the official app, report it [upstream](https://github.com/futo-org/android-keyboard/issues). If it only happens here, open an issue or pull request in this repository.
 
-```
-Signing key fingerprint for all versions except Google Play:
+To help with translations or keyboard layouts, contribute to the original project: [translations](https://i18n-keyboard.futo.org/), [layouts](https://github.com/futo-org/futo-keyboard-layouts).
 
-MD5: 3A:BB:71:C6:BB:E4:92:27:B1:E3:5D:81:01:48:6A:B0
-SHA1: 5D:15:B3:6E:C9:6A:96:28:41:09:DD:62:93:0D:9C:39:9F:5F:06:43
-SHA-256: 74:3F:AD:58:64:AB:C4:26:50:0B:2D:C2:C4:7C:8A:D3:24:CB:CD:16:03:3F:80:16:99:48:41:35:63:74:F9:95
+## License and credits
 
-```
+FUTO Keyboard is developed by FUTO and based on [LatinIME](https://android.googlesource.com/platform/packages/inputmethods/LatinIME), the Android Open Source Project keyboard.
+
+The code, including the changes in this fork, is distributed under the [FUTO Source First License 1.1](LICENSE.md), which allows modification and redistribution only for non-commercial purposes and free of charge. See [NOTICE](NOTICE) for the original AOSP code.
